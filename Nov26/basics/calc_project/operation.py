@@ -19,6 +19,8 @@ class Operation(ABC):
         """
         pass
 
+    
+
 
 class Addition(Operation):
     """Perform addition of two numbers."""

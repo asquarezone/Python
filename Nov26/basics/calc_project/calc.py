@@ -1,6 +1,10 @@
 from operation import Operation
 
 
+class Validator:
+    def validate(self, operator, **kwargs) -> bool:
+        return False
+
 class Calculator:
     """A calculator that manages and executes registered operations.
 
@@ -15,6 +19,7 @@ class Calculator:
         instances as values.
         """
         self._operations:dict[str, Operation] = {}
+        self._validator = Validator()
 
     def register(
             self,
@@ -56,6 +61,8 @@ class Calculator:
             15
         """
         # todo: If name is not registered throw error
+        if self._validator.validate(self._operations[name], **kwargs):
+            pass
         return self._operations[name].calculate(**kwargs)
 
     def list_operations(self) -> list[str]:
